@@ -1,0 +1,11 @@
+{
+  "id": 65,
+  "series": "LS03FA",
+  "diagonal_inches": 65,
+  "width_mm": 1456.8,
+  "height_mm": 831.9,
+  "depth_mm": 24.9,
+  "sensor_right_mm": 105.2,
+  "sensor_width_mm": 39.3,
+  "source": "https://www.hillresi.com/wp-content/uploads/2025/05/Dimensions_-Frame-LS03FA.pdf"
+}

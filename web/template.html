@@ -1,0 +1,36 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Frame Workshop · Parametric bezel</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f5f0;color:#1d392f;font:15px system-ui}header,nav,.row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}header{padding:18px 4%;background:#153d30;color:white}header b{font:26px Georgia}small,strong{font:600 11px monospace;letter-spacing:1.4px;text-transform:uppercase}main{display:grid;grid-template-columns:minmax(0,1fr) 314px;gap:24px;padding:24px 4%;max-width:1580px;margin:auto}aside,article{background:#fff;border:1px solid #dedfd6;border-radius:14px;padding:20px}section{min-width:0}article{padding:0;overflow:hidden}nav,footer{padding:14px 16px}button,select,input{font:inherit;color:inherit;border:1px solid #cbd3c9;border-radius:7px;background:white;padding:8px;cursor:pointer}button:hover,button.active{background:#dce9dd}button.primary{background:#dfaa72;color:#222;border:none;font-weight:650;padding:12px 16px}h2{font:25px Georgia;margin:0 0 16px}#stage{height:clamp(315px,49vh,630px);background:radial-gradient(#fff,#e3e7df);position:relative;overflow:hidden}canvas{touch-action:none;cursor:grab}#note{position:absolute;bottom:12px;left:12px;font:12px monospace;pointer-events:none}#metrics{display:flex;gap:20px;flex-wrap:wrap;justify-content:space-between}#metrics b{display:block;font:21px Georgia;margin-top:5px}label{display:flex;justify-content:space-between;align-items:center;margin:7px 0;font-size:14px}input{width:91px;text-align:right;padding:6px}summary{cursor:pointer;font-weight:650;margin:14px 0}details{border-top:1px solid #dde3dc;margin-top:15px}aside select{width:100%}p{font-size:14px;line-height:1.55;color:#486156}table{border-collapse:collapse;width:100%;font-size:14px}td,th{padding:9px 5px;text-align:left;border-bottom:1px solid #ddd}#error{color:#983611;font-weight:bold}button:disabled{opacity:.45}.plan{padding:22px 4px}a{color:inherit}@media(max-width:850px){main{display:flex;flex-direction:column;padding:12px;gap:0}aside{order:2}header small{display:none}#metrics b{font-size:17px}#stage{height:310px}button{font-size:13px}nav{padding:9px}}
+</style>
+<header><b>Frame Workshop</b><small><span id=variant></span> &nbsp; / &nbsp; Wall mount</small><div class=row><button id=save>↓ STL kit (.zip)</button><button class=primary id=project>↓ All plates (.3mf)</button></div></header>
+<div id=progress role=status hidden></div><main><section><article><nav><div id=buttons></div><select id=finish aria-label="Preview finish"><option value="#c39750">Antique gold</option><option value="#b57849">Oak</option><option value="#386144">Forest</option><option value="#453329">Walnut</option><option value="#f5edda">Ivory</option></select></nav>
+<div id=stage><span id=note></span></div><footer id=metrics></footer></article>
+<div class=plan>
+<div class=row><h2 id=plateTitle>Plates</h2><button id=separate>↓ Individual plates (.zip)</button></div>
+<p>Open as a project. Confirm the printer and clearances in your slicer. The first plate is for fit tests and includes an extra strap. If plates merge in your slicer, download the individual files.</p>
+<div class=tray><div><select id=sheet aria-label="Inspect plate"></select><p id=contents></p></div><div id=map></div></div>
+</div><div class=plan><div class=row><h2>Print plan</h2><div><button id=scad>↓ OpenSCAD</button> <button id=locations>↓ Magnets</button> <button id=csv>↓ Cut list</button></div></div><p id=error role=alert></p><div id=plan></div>
+<p>Number parts clockwise from the front, starting at the upper left. Bottom runs right to left. Seat the keyed plates in the rear recesses. Number the staggered moulding separately. Preview gaps are illustrative. Drag to orbit and scroll to zoom.</p>
+<p><b>Before printing</b> · Test Coupon.stl with one magnet. Dry-fit Joint-B, Joint-A and one strap. Check the border, retention material, vents and sensor on your TV. Fit and attachment require physical verification. This trim needs independent retention. Never rely on friction alone.</p></div></section>
+<aside><div class=row><h2>Configuration</h2><small>mm</small></div>
+<div id=options></div><label for=texture>Surface relief</label><select id=texture><option>Smooth</option><option value=Stipple>Fine stipple</option><option value=Gesso>Antique gesso</option><option value=Wood>Wood grain</option></select><p id=surfaceNote></p><p id=length></p>
+<details id=advanced><summary>Custom dimensions</summary><p id=hint></p><div id=fields></div><button id=render>Render with OpenSCAD</button></details>
+<p><button id=reset>Reset</button> &nbsp; <a id=drawing>TV source ↗</a></p>
+<small id=revision></small><p id=status role=status></p></aside></main>
+<details style="margin:1rem 4%"><summary>Licensing</summary>
+<p>Frame Workshop software uses the <a href="https://polyformproject.org/licenses/noncommercial/1.0.0">PolyForm Noncommercial License 1.0.0</a>.
+Original design artwork and guides use <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>.
+Contact the repository maintainer about commercial licensing.</p></details>
+<style>aside select{margin:6px 0 14px} #fields label{font-size:13px} #status{overflow-wrap:anywhere} #note{background:#fafaf0da;padding:5px;border-radius:5px}#buttons{display:flex;gap:3px;flex-wrap:wrap}</style>
+<script>/*LICENSE_TEXT*/
+THREE_JS
+</script>
+<style>.tray{display:grid;grid-template-columns:1fr 1fr;gap:14px}.tray select{width:100%}#map svg{display:block;width:100%;max-height:275px}#progress{position:sticky;top:0;background:#ead3ac;padding:12px 4%;z-index:5}header #save{background:#fff;color:#153d30}#contents{font:13px/1.65 monospace}#surfaceNote{margin:0 0 8px} .plan h2{margin:0} @media(max-width:850px){main{display:grid;grid-template-columns:minmax(0,1fr)}section{display:contents}article{order:1}aside{order:2}.plan{order:3}}</style>
+<script id="engine">/* FFLATE_LICENSE */
+FFLATE_JS
+EXPORT_JS
+</script>
+<script type="application/json" id="catalog">CATALOG_JSON</script>
+<script>
+APP_JS
+</script></html>
