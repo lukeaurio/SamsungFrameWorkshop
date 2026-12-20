@@ -1,0 +1,79 @@
+name: Build and publish Frame Workshop
+
+on:
+  push:
+    branches: ['**']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    if: github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install OpenSCAD
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends openscad
+
+      - name: Build and verify all presets
+        env:
+          QT_QPA_PLATFORM: offscreen
+          JOBS: '2'
+        run: |
+          if [[ -f model/Frame.scad ]]; then
+            project=.
+          elif [[ -f FrameWorkshop/model/Frame.scad ]]; then
+            project=FrameWorkshop
+          else
+            echo "::error::Extract the source ZIP and commit the project files."
+            exit 1
+          fi
+          cd "$project"
+          python3 -m unittest discover -s tests
+          python3 build.py
+          python3 verify.py
+          node tests/print.cjs
+          node tests/native.cjs
+          cp -r dist/print "$RUNNER_TEMP/kit"
+          test -s dist/index.html
+          install -Dm644 dist/index.html "$RUNNER_TEMP/site/index.html"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: native-print-kit
+          path: ${{ runner.temp }}/kit
+          if-no-files-found: error
+          compression-level: 0
+
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: ${{ runner.temp }}/site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-24.04
+    permissions:
+      pages: write
+      id-token: write
+    concurrency:
+      group: github-pages
+      cancel-in-progress: false
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Publish to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

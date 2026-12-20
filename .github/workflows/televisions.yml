@@ -1,0 +1,21 @@
+name: TV contributions
+on:
+  pull_request:
+    types: [opened, reopened, synchronize, edited, ready_for_review]
+
+permissions:
+  contents: read
+
+jobs:
+  evidence:
+    name: TV specs and installed-frame photos
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - run: python3 televisions.py
+      - run: python3 -m unittest discover -s tests
+      - run: python3 check_photos.py
